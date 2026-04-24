@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probable Scenario Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f0c;
+    --surface: #161714;
+    --surface2: #1e1f1c;
+    --surface3: #272824;
+    --border: #2e2f2b;
+    --border2: #3a3b36;
+    --text: #e8e6df;
+    --text2: #8a887e;
+    --text3: #55534d;
+    --accent: #b8f04a;
+    --accent-dim: #1e2f0a;
+    --accent-text: #3a5a0a;
+    --sev-a: #4af0a0;
+    --sev-a-bg: #0a2118;
+    --sev-a-text: #0d4a28;
+    --sev-b: #f0c94a;
+    --sev-b-bg: #231b05;
+    --sev-b-text: #4a3605;
+    --sev-c: #f05a4a;
+    --sev-c-bg: #230d0a;
+    --sev-c-text: #5a1a10;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --mono: 'DM Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* LAYOUT */
+  .app-shell {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .sidebar-logo {
+    padding: 20px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo .logo-tag {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-logo .logo-title {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .sidebar-nav {
+    padding: 10px 10px;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    padding: 12px 8px 4px;
+    font-weight: 500;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text2);
+    text-align: left;
+    transition: all 0.12s;
+  }
+
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--accent-dim); color: var(--accent); }
+
+  .nav-btn .nav-icon { font-size: 14px; width: 18px; text-align: center; }
+
+  .sidebar-footer {
+    border-top: 1px solid var(--border);
+    padding: 10px;
+  }
+
+  .data-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    background: none;
+    border: 1px solid var(--border2);
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 5px;
+    transition: all 0.12s;
+  }
+  .data-btn:hover { border-color: var(--border2); color: var(--text); background: var(--surface2); }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 32px;
+    background: var(--bg);
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* PAGE HEADER */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .page-title {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .page-subtitle {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  .btn-primary {
+    padding: 9px 18px;
+    background: var(--accent);
+    color: #0e0f0c;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.12s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-ghost {
+    padding: 8px 16px;
+    background: none;
+    color: var(--text2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text3); }
+
+  .btn-danger {
+    padding: 8px 16px;
+    background: none;
+    color: var(--sev-c);
+    border: 1px solid #5a1a10;
+    border-radius: var(--radius-sm);
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .btn-danger:hover { background: var(--sev-c-bg); }
+
+  .btn-row { display: flex; gap: 8px; align-items: center; margin-top: 20px; }
+
+  /* CARDS */
+  .card-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .scenario-card:hover { border-color: var(--border2); background: var(--surface2); }
+
+  .scenario-card-name {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .scenario-card-preview {
+    font-size: 12px;
+    color: var(--text2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 420px;
+  }
+  .scenario-card-arrow { color: var(--text3); font-size: 18px; }
+
+  /* DETAIL VIEW */
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text2);
+    padding: 4px 0;
+    margin-bottom: 18px;
+    transition: color 0.12s;
+  }
+  .back-btn:hover { color: var(--text); }
+
+  /* FIRST MOVE BLOCK */
+  .first-move-block {
+    background: var(--accent-dim);
+    border: 1px solid rgba(184,240,74,0.2);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .first-move-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+  .first-move-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .first-move-text {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+
+  .info-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  .info-block-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .info-block-text {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  /* SEVERITY GRID */
+  .sev-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .sev-cell {
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .sev-cell.a { background: var(--sev-a-bg); border: 1px solid rgba(74,240,160,0.15); }
+  .sev-cell.b { background: var(--sev-b-bg); border: 1px solid rgba(240,201,74,0.15); }
+  .sev-cell.c { background: var(--sev-c-bg); border: 1px solid rgba(240,90,74,0.15); }
+
+  .sev-cell-level {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .sev-cell.a .sev-cell-level { color: var(--sev-a); }
+  .sev-cell.b .sev-cell-level { color: var(--sev-b); }
+  .sev-cell.c .sev-cell-level { color: var(--sev-c); }
+
+  .sev-cell-range {
+    font-size: 11px;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+  .sev-cell.a .sev-cell-range { color: var(--sev-a); }
+  .sev-cell.b .sev-cell-range { color: var(--sev-b); }
+  .sev-cell.c .sev-cell-range { color: var(--sev-c); }
+
+  .sev-cell-action {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .sev-cell.a .sev-cell-action { color: #7addb8; }
+  .sev-cell.b .sev-cell-action { color: #d9b860; }
+  .sev-cell.c .sev-cell-action { color: #d98a80; }
+
+  /* FORM */
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  input[type=text], input[type=date], textarea, select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.12s;
+  }
+  input[type=text]:focus, textarea:focus, select:focus, input[type=date]:focus {
+    border-color: var(--accent);
+  }
+  textarea { min-height: 72px; resize: vertical; }
+  select option { background: var(--surface); }
+
+  .sev-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .sev-form-cell {
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .sev-form-cell.a { background: var(--sev-a-bg); border: 1px solid rgba(74,240,160,0.12); }
+  .sev-form-cell.b { background: var(--sev-b-bg); border: 1px solid rgba(240,201,74,0.12); }
+  .sev-form-cell.c { background: var(--sev-c-bg); border: 1px solid rgba(240,90,74,0.12); }
+
+  .sev-form-header {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .sev-form-cell.a .sev-form-header { color: var(--sev-a); }
+  .sev-form-cell.b .sev-form-header { color: var(--sev-b); }
+  .sev-form-cell.c .sev-form-header { color: var(--sev-c); }
+
+  .sev-form-cell input, .sev-form-cell textarea {
+    background: rgba(0,0,0,0.25);
+    border-color: rgba(255,255,255,0.06);
+    font-size: 12px;
+  }
+  .sev-form-cell textarea { min-height: 60px; }
+
+  /* LOG */
+  .log-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .log-card:hover { border-color: var(--border2); background: var(--surface2); }
+
+  .log-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .log-card-name {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .log-card-date { font-size: 11px; color: var(--text3); }
+
+  .log-card-chips { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+
+  .chip {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+  .chip-a { background: var(--sev-a-bg); color: var(--sev-a); border: 1px solid rgba(74,240,160,0.2); }
+  .chip-b { background: var(--sev-b-bg); color: var(--sev-b); border: 1px solid rgba(240,201,74,0.2); }
+  .chip-c { background: var(--sev-c-bg); color: var(--sev-c); border: 1px solid rgba(240,90,74,0.2); }
+  .chip-ok { background: rgba(184,240,74,0.08); color: var(--accent); border: 1px solid rgba(184,240,74,0.2); }
+  .chip-fail { background: var(--sev-c-bg); color: var(--sev-c); border: 1px solid rgba(240,90,74,0.2); }
+
+  .log-card-lesson { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* SEV TOGGLE */
+  .sev-toggle-row { display: flex; gap: 8px; }
+  .sev-toggle {
+    padding: 7px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s;
+    color: var(--text2);
+  }
+  .sev-toggle:hover { border-color: var(--border2); color: var(--text); }
+  .sev-toggle.sel-a { background: var(--sev-a-bg); color: var(--sev-a); border-color: rgba(74,240,160,0.3); }
+  .sev-toggle.sel-b { background: var(--sev-b-bg); color: var(--sev-b); border-color: rgba(240,201,74,0.3); }
+  .sev-toggle.sel-c { background: var(--sev-c-bg); color: var(--sev-c); border-color: rgba(240,90,74,0.3); }
+
+  /* OUTCOME TOGGLE */
+  .outcome-toggle-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .outcome-toggle {
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text2);
+    transition: all 0.12s;
+  }
+  .outcome-toggle.sel-ok { background: rgba(184,240,74,0.08); color: var(--accent); border-color: rgba(184,240,74,0.3); }
+  .outcome-toggle.sel-fail { background: var(--sev-c-bg); color: var(--sev-c); border-color: rgba(240,90,74,0.3); }
+
+  /* LOG FILTER */
+  .log-filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .log-filter-row select { flex: 1; }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text3);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .empty-icon { font-size: 32px; margin-bottom: 10px; }
+
+  /* LESSON HIGHLIGHT */
+  .lesson-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  @media (max-width: 700px) {
+    .sidebar { width: 56px; min-width: 56px; }
+    .sidebar-logo, .nav-section-label, .nav-btn span:not(.nav-icon), .sidebar-footer .data-btn span { display: none; }
+    .nav-btn { justify-content: center; padding: 10px; }
+    .main { padding: 18px 14px; }
+    .sev-grid, .sev-form-grid { grid-template-columns: 1fr; }
+    .scenario-card-preview { max-width: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-tag">PSM v1</div>
+      <div class="logo-title">Probable<br>Scenario</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">MAIN</div>
+      <button class="nav-btn active" onclick="nav('scenarios')">
+        <span class="nav-icon">⚡</span><span>Scenarios</span>
+      </button>
+      <button class="nav-btn" onclick="nav('logs')">
+        <span class="nav-icon">📊</span><span>Log</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="data-btn" onclick="exportData()"><span>↑</span> <span>Export JSON</span></button>
+      <button class="data-btn" onclick="document.getElementById('import-input').click()"><span>↓</span> <span>Import JSON</span></button>
+      <input type="file" id="import-input" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- SCENARIO LIST PAGE -->
+    <div class="page active" id="page-scenarios">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Scenarios</div>
+          <div class="page-subtitle">Manual saat kejadian berlangsung</div>
+        </div>
+        <button class="btn-primary" onclick="openForm('scenario')">+ Tambah</button>
+      </div>
+      <div class="card-list" id="scenario-list"></div>
+    </div>
+
+    <!-- SCENARIO DETAIL PAGE -->
+    <div class="page" id="page-scenario-detail">
+      <button class="back-btn" onclick="nav('scenarios')">← kembali</button>
+      <div id="detail-content"></div>
+    </div>
+
+    <!-- SCENARIO FORM PAGE -->
+    <div class="page" id="page-scenario-form">
+      <button class="back-btn" id="scenario-form-back" onclick="nav('scenarios')">← batal</button>
+      <div class="page-title" id="scenario-form-title" style="margin-bottom:20px">Scenario baru</div>
+
+      <div class="form-group">
+        <label class="form-label">NAMA SCENARIO</label>
+        <input type="text" id="f-name" placeholder="Contoh: Porsi tidak mencukupi menjelang distribusi">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CORE — deskripsi umum (tanpa angka spesifik)</label>
+        <textarea id="f-core" placeholder="Jelaskan situasi secara umum dan reusable..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">FIRST MOVE — langkah WAJIB pertama saat panik</label>
+        <input type="text" id="f-firstmove" placeholder="Contoh: Cek ulang jumlah & stok sekarang">
+      </div>
+      <div class="form-group">
+        <label class="form-label">SEVERITY — kondisi & tindakan per level</label>
+        <div class="sev-form-grid">
+          <div class="sev-form-cell a">
+            <div class="sev-form-header">A</div>
+            <input type="text" id="f-a-range" placeholder="Kondisi (mis: ≤20 porsi)" style="margin-bottom:6px">
+            <textarea id="f-a-action" placeholder="Tindakan..."></textarea>
+          </div>
+          <div class="sev-form-cell b">
+            <div class="sev-form-header">B</div>
+            <input type="text" id="f-b-range" placeholder="Kondisi (mis: 21–50)" style="margin-bottom:6px">
+            <textarea id="f-b-action" placeholder="Tindakan..."></textarea>
+          </div>
+          <div class="sev-form-cell c">
+            <div class="sev-form-header">C</div>
+            <input type="text" id="f-c-range" placeholder="Kondisi (mis: >50)" style="margin-bottom:6px">
+            <textarea id="f-c-action" placeholder="Tindakan..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="saveScenario()">Simpan</button>
+        <button class="btn-ghost" onclick="nav('scenarios')">Batal</button>
+        <button class="btn-danger" id="btn-del-scenario" style="display:none;margin-left:auto" onclick="deleteScenario()">Hapus Scenario</button>
+      </div>
+    </div>
+
+    <!-- LOG LIST PAGE -->
+    <div class="page" id="page-logs">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Log</div>
+          <div class="page-subtitle">Riwayat kejadian & pembelajaran</div>
+        </div>
+        <button class="btn-primary" onclick="openLogForm()">+ Catat</button>
+      </div>
+      <div class="log-filter-row">
+        <select id="log-filter" onchange="renderLogs()">
+          <option value="">Semua scenario</option>
+        </select>
+      </div>
+      <div class="card-list" id="log-list"></div>
+    </div>
+
+    <!-- LOG DETAIL PAGE -->
+    <div class="page" id="page-log-detail">
+      <button class="back-btn" onclick="nav('logs')">← kembali</button>
+      <div id="log-detail-content"></div>
+    </div>
+
+    <!-- LOG FORM PAGE -->
+    <div class="page" id="page-log-form">
+      <button class="back-btn" onclick="nav('logs')">← batal</button>
+      <div class="page-title" id="log-form-title" style="margin-bottom:20px">Catat kejadian</div>
+
+      <div class="form-group">
+        <label class="form-label">TANGGAL</label>
+        <input type="text" id="l-date" placeholder="DD/MM/YYYY">
+      </div>
+      <div class="form-group">
+        <label class="form-label">SCENARIO</label>
+        <select id="l-scenario-sel">
+          <option value="">-- pilih scenario --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">SEVERITY YANG TERJADI</label>
+        <div class="sev-toggle-row">
+          <button class="sev-toggle" onclick="selectSev('A',this)">A</button>
+          <button class="sev-toggle" onclick="selectSev('B',this)">B</button>
+          <button class="sev-toggle" onclick="selectSev('C',this)">C</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">KRONOLOGI — singkat & fokus</label>
+        <textarea id="l-kronologi" placeholder="Apa yang terjadi · lo ngapain · gimana prosesnya..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">OUTCOME</label>
+        <div class="outcome-toggle-row" style="margin-bottom:8px">
+          <button class="outcome-toggle" onclick="selectOutcome('Selesai',this)">Selesai</button>
+          <button class="outcome-toggle" onclick="selectOutcome('Belum selesai',this)">Belum selesai</button>
+        </div>
+        <input type="text" id="l-outcome-detail" placeholder="Ada komplain? catatan tambahan...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">LESSON LEARNED</label>
+        <textarea id="l-lesson" placeholder="Lain kali harus..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="saveLog()">Simpan</button>
+        <button class="btn-ghost" onclick="nav('logs')">Batal</button>
+        <button class="btn-danger" id="btn-del-log" style="display:none;margin-left:auto" onclick="deleteLog()">Hapus Log</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+let db = { scenarios: [], logs: [] };
+let editScenarioId = null;
+let editLogId = null;
+let selSev = null;
+let selOutcome = null;
+
+const STORE = 'psm_v1';
+
+function load() {
+  try { const r = localStorage.getItem(STORE); if(r) db = JSON.parse(r); } catch(e) {}
+}
+function persist() {
+  try { localStorage.setItem(STORE, JSON.stringify(db)); } catch(e) {}
+}
+function uid() { return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+
+/* NAVIGATION */
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if(page === 'scenarios') {
+    document.getElementById('page-scenarios').classList.add('active');
+    document.querySelectorAll('.nav-btn')[0].classList.add('active');
+    renderScenarios();
+  } else if(page === 'logs') {
+    document.getElementById('page-logs').classList.add('active');
+    document.querySelectorAll('.nav-btn')[1].classList.add('active');
+    populateLogSelect();
+    renderLogs();
+  } else {
+    document.getElementById('page-'+page).classList.add('active');
+  }
+}
+
+/* SCENARIOS */
+function renderScenarios() {
+  const el = document.getElementById('scenario-list');
+  if(!db.scenarios.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">⚡</div>Belum ada scenario.<br>Tambahin yang pertama!</div>`;
+    return;
+  }
+  el.innerHTML = db.scenarios.map(s => `
+    <div class="scenario-card" onclick="openScenario('${s.id}')">
+      <div>
+        <div class="scenario-card-name">${esc(s.name)}</div>
+        <div class="scenario-card-preview">${esc(s.core || '—')}</div>
+      </div>
+      <span class="scenario-card-arrow">›</span>
+    </div>
+  `).join('');
+}
+
+function openScenario(id) {
+  const s = db.scenarios.find(x=>x.id===id);
+  if(!s) return;
+  const el = document.getElementById('detail-content');
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px">
+      <div class="page-title">${esc(s.name)}</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-ghost" onclick="editScenario('${s.id}')">Edit</button>
+        <button class="btn-primary" onclick="quickLog('${s.id}')">+ Log kejadian ini</button>
+      </div>
+    </div>
+    <div class="first-move-block">
+      <div class="first-move-label">⚡ FIRST MOVE — lakukan sekarang juga</div>
+      <div class="first-move-text">${esc(s.firstMove||'Belum diisi')}</div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-label">CORE SCENARIO</div>
+      <div class="info-block-text">${esc(s.core||'—')}</div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-label">TENTUKAN SEVERITY → IKUTIN TINDAKAN</div>
+      <div class="sev-grid" style="margin-top:10px">
+        ${['A','B','C'].map(lv=>{
+          const cls = lv.toLowerCase();
+          return `<div class="sev-cell ${cls}">
+            <div class="sev-cell-level">${lv}</div>
+            <div class="sev-cell-range">${esc(s['sev'+lv+'Range']||'—')}</div>
+            <div class="sev-cell-action">${esc(s['sev'+lv+'Action']||'—')}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+  nav('scenario-detail');
+}
+
+function openForm(type) {
+  editScenarioId = null;
+  clearScenarioForm();
+  document.getElementById('scenario-form-title').textContent = 'Scenario baru';
+  document.getElementById('btn-del-scenario').style.display = 'none';
+  nav('scenario-form');
+}
+
+function editScenario(id) {
+  const s = db.scenarios.find(x=>x.id===id);
+  if(!s) return;
+  editScenarioId = id;
+  document.getElementById('scenario-form-title').textContent = 'Edit Scenario';
+  document.getElementById('f-name').value = s.name||'';
+  document.getElementById('f-core').value = s.core||'';
+  document.getElementById('f-firstmove').value = s.firstMove||'';
+  document.getElementById('f-a-range').value = s.sevARange||'';
+  document.getElementById('f-a-action').value = s.sevAAction||'';
+  document.getElementById('f-b-range').value = s.sevBRange||'';
+  document.getElementById('f-b-action').value = s.sevBAction||'';
+  document.getElementById('f-c-range').value = s.sevCRange||'';
+  document.getElementById('f-c-action').value = s.sevCAction||'';
+  document.getElementById('btn-del-scenario').style.display = 'inline-block';
+  nav('scenario-form');
+}
+
+function saveScenario() {
+  const name = document.getElementById('f-name').value.trim();
+  if(!name) { alert('Nama scenario harus diisi'); return; }
+  const obj = {
+    id: editScenarioId || uid(),
+    name,
+    core: document.getElementById('f-core').value.trim(),
+    firstMove: document.getElementById('f-firstmove').value.trim(),
+    sevARange: document.getElementById('f-a-range').value.trim(),
+    sevAAction: document.getElementById('f-a-action').value.trim(),
+    sevBRange: document.getElementById('f-b-range').value.trim(),
+    sevBAction: document.getElementById('f-b-action').value.trim(),
+    sevCRange: document.getElementById('f-c-range').value.trim(),
+    sevCAction: document.getElementById('f-c-action').value.trim(),
+  };
+  if(editScenarioId) {
+    const i = db.scenarios.findIndex(x=>x.id===editScenarioId);
+    if(i>=0) db.scenarios[i]=obj;
+  } else {
+    db.scenarios.push(obj);
+  }
+  persist(); editScenarioId=null; clearScenarioForm(); nav('scenarios');
+}
+
+function deleteScenario() {
+  if(!editScenarioId || !confirm('Hapus scenario ini? Log yang terkait tidak terhapus.')) return;
+  db.scenarios = db.scenarios.filter(x=>x.id!==editScenarioId);
+  persist(); editScenarioId=null; nav('scenarios');
+}
+
+function clearScenarioForm() {
+  ['f-name','f-core','f-firstmove','f-a-range','f-a-action','f-b-range','f-b-action','f-c-range','f-c-action'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+}
+
+/* LOGS */
+function populateLogSelect() {
+  const opts = db.scenarios.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  document.getElementById('l-scenario-sel').innerHTML = '<option value="">-- pilih scenario --</option>'+opts;
+  document.getElementById('log-filter').innerHTML = '<option value="">Semua scenario</option>'+opts;
+}
+
+function renderLogs() {
+  const el = document.getElementById('log-list');
+  const filt = document.getElementById('log-filter').value;
+  let logs = [...db.logs].reverse();
+  if(filt) logs = logs.filter(l=>l.scenarioId===filt);
+  if(!logs.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">📊</div>Belum ada log${filt?' untuk scenario ini':''}.<br>Catat setelah kejadian selesai!</div>`;
+    return;
+  }
+  el.innerHTML = logs.map(l=>{
+    const s = db.scenarios.find(x=>x.id===l.scenarioId);
+    const sname = s ? s.name : '(scenario dihapus)';
+    const sevCls = 'chip-'+(l.severity||'a').toLowerCase();
+    const outCls = l.outcome==='Selesai'?'chip-ok':'chip-fail';
+    return `<div class="log-card" onclick="openLog('${l.id}')">
+      <div class="log-card-top">
+        <span class="log-card-name">${esc(sname)}</span>
+        <span class="log-card-date">${esc(l.date||'')}</span>
+      </div>
+      <div class="log-card-chips">
+        ${l.severity?`<span class="chip ${sevCls}">SEV ${l.severity}</span>`:''}
+        ${l.outcome?`<span class="chip ${outCls}">${esc(l.outcome)}</span>`:''}
+      </div>
+      <div class="log-card-lesson">${l.lesson?esc(l.lesson.slice(0,100))+(l.lesson.length>100?'...':''):''}</div>
+    </div>`;
+  }).join('');
+}
+
+function openLog(id) {
+  const l = db.logs.find(x=>x.id===id);
+  if(!l) return;
+  const s = db.scenarios.find(x=>x.id===l.scenarioId);
+  const sname = s ? s.name : '(scenario dihapus)';
+  const sevCls = 'chip-'+(l.severity||'a').toLowerCase();
+  const outCls = l.outcome==='Selesai'?'chip-ok':'chip-fail';
+  document.getElementById('log-detail-content').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+      <div class="page-title">${esc(sname)}</div>
+      <button class="btn-ghost" onclick="editLog('${l.id}')">Edit</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+      <span class="chip" style="background:var(--surface2);color:var(--text2);border:1px solid var(--border)">${esc(l.date||'—')}</span>
+      ${l.severity?`<span class="chip ${sevCls}">SEV ${l.severity}</span>`:''}
+      ${l.outcome?`<span class="chip ${outCls}">${esc(l.outcome)}</span>`:''}
+    </div>
+    <div class="info-block">
+      <div class="info-block-label">KRONOLOGI</div>
+      <div class="info-block-text">${esc(l.kronologi||'—')}</div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-label">OUTCOME</div>
+      <div class="info-block-text">${esc([l.outcome,l.outcomeDetail].filter(Boolean).join(' — ')||'—')}</div>
+    </div>
+    <div class="lesson-block">
+      <div class="info-block-label" style="color:var(--accent);margin-bottom:8px">LESSON LEARNED</div>
+      <div style="font-size:14px;color:var(--text);line-height:1.7;font-family:var(--display);font-weight:500">${esc(l.lesson||'—')}</div>
+    </div>
+  `;
+  nav('log-detail');
+}
+
+function openLogForm() {
+  editLogId=null; selSev=null; selOutcome=null;
+  clearLogForm();
+  document.getElementById('log-form-title').textContent='Catat kejadian';
+  document.getElementById('btn-del-log').style.display='none';
+  populateLogSelect();
+  setTodayDate();
+  nav('log-form');
+}
+
+function editLog(id) {
+  const l = db.logs.find(x=>x.id===id);
+  if(!l) return;
+  editLogId=id; selSev=l.severity||null; selOutcome=l.outcome||null;
+  document.getElementById('log-form-title').textContent='Edit Log';
+  document.getElementById('btn-del-log').style.display='inline-block';
+  populateLogSelect();
+  document.getElementById('l-date').value=l.date||'';
+  document.getElementById('l-scenario-sel').value=l.scenarioId||'';
+  document.getElementById('l-kronologi').value=l.kronologi||'';
+  document.getElementById('l-outcome-detail').value=l.outcomeDetail||'';
+  document.getElementById('l-lesson').value=l.lesson||'';
+  document.querySelectorAll('.sev-toggle').forEach(b=>{
+    b.className='sev-toggle';
+    if(b.textContent===selSev) b.classList.add('sel-'+selSev.toLowerCase());
+  });
+  document.querySelectorAll('.outcome-toggle').forEach(b=>{
+    b.className='outcome-toggle';
+    if(b.textContent===selOutcome) b.classList.add(selOutcome==='Selesai'?'sel-ok':'sel-fail');
+  });
+  nav('log-form');
+}
+
+function saveLog() {
+  const scenarioId = document.getElementById('l-scenario-sel').value;
+  if(!scenarioId) { alert('Pilih scenario dulu'); return; }
+  if(!selSev) { alert('Pilih severity dulu'); return; }
+  const obj = {
+    id: editLogId||uid(),
+    date: document.getElementById('l-date').value.trim(),
+    scenarioId,
+    severity: selSev,
+    kronologi: document.getElementById('l-kronologi').value.trim(),
+    outcome: selOutcome||'',
+    outcomeDetail: document.getElementById('l-outcome-detail').value.trim(),
+    lesson: document.getElementById('l-lesson').value.trim(),
+  };
+  if(editLogId) {
+    const i = db.logs.findIndex(x=>x.id===editLogId);
+    if(i>=0) db.logs[i]=obj;
+  } else {
+    db.logs.push(obj);
+  }
+  persist(); editLogId=null; selSev=null; selOutcome=null; clearLogForm(); nav('logs');
+}
+
+function deleteLog() {
+  if(!editLogId||!confirm('Hapus log ini?')) return;
+  db.logs = db.logs.filter(x=>x.id!==editLogId);
+  persist(); editLogId=null; nav('logs');
+}
+
+function clearLogForm() {
+  ['l-date','l-kronologi','l-outcome-detail','l-lesson'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('l-scenario-sel').value='';
+  document.querySelectorAll('.sev-toggle').forEach(b=>b.className='sev-toggle');
+  document.querySelectorAll('.outcome-toggle').forEach(b=>b.className='outcome-toggle');
+  selSev=null; selOutcome=null;
+}
+
+function selectSev(v, el) {
+  selSev=v;
+  document.querySelectorAll('.sev-toggle').forEach(b=>b.className='sev-toggle');
+  el.classList.add('sel-'+v.toLowerCase());
+}
+
+function selectOutcome(v, el) {
+  selOutcome=v;
+  document.querySelectorAll('.outcome-toggle').forEach(b=>b.className='outcome-toggle');
+  el.classList.add(v==='Selesai'?'sel-ok':'sel-fail');
+}
+
+function quickLog(scenarioId) {
+  openLogForm();
+  document.getElementById('l-scenario-sel').value=scenarioId;
+}
+
+function setTodayDate() {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const yy = d.getFullYear();
+  document.getElementById('l-date').value = `${dd}/${mm}/${yy}`;
+}
+
+/* EXPORT / IMPORT */
+function exportData() {
+  const blob = new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='psm_backup_'+Date.now()+'.json';
+  a.click();
+}
+
+function importData(e) {
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try {
+      const d=JSON.parse(ev.target.result);
+      if(d.scenarios&&d.logs) { db=d; persist(); nav('scenarios'); alert('Import berhasil!'); }
+      else alert('Format tidak valid');
+    } catch(err) { alert('Gagal import: '+err.message); }
+  };
+  r.readAsText(f);
+  e.target.value='';
+}
+
+function esc(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/\n/g,'<br>');
+}
+
+/* INIT */
+load();
+renderScenarios();
+</script>
+</body>
+</html>
